@@ -1,584 +1,490 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amsss 💗</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff2fa">
+<title>Amsss 💗 — Our Little World</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
+:root{--ink:#50384f;--muted:#987d96;--pink:#f27bab;--line:#f5dce9;--shadow:0 14px 40px #bd8ca51a}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:system-ui,Arial,sans-serif;
- background:linear-gradient(145deg,#fff0f6,#f4eaff);
- color:#57364b;
- min-height:100vh;
-}
-main{max-width:760px;margin:auto;padding:22px}
-.hero{text-align:center;padding:22px 10px}
-.hero h1{font-size:42px;margin:4px;color:#e35c91}
-.card{
- background:#ffffffd9;
- border:1px solid #ffd2e2;
- border-radius:22px;
- padding:18px;
- margin:14px 0;
- box-shadow:0 8px 28px #b85c8520;
-}
-input,textarea,button{
- font:inherit;
- border-radius:12px;
- padding:12px;
- border:1px solid #efc3d5;
- width:100%;
- margin:6px 0;
-}
-button{
- background:#e96d9c;
- color:white;
- font-weight:700;
- border:0;
- cursor:pointer;
-}
-button.alt{background:#9d7bc5}
-small,.muted{color:#896b7d}
-.hidden{display:none}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
-}
-@media(max-width:520px){
- .grid{grid-template-columns:1fr}
-}
-#status{
- padding:10px;
- border-radius:12px;
- background:#fff4f8;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
-}
-.item{
- padding:10px;
- border-radius:12px;
- background:#fff5f8;
- margin:8px 0;
- overflow-wrap:anywhere;
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#ffe2ef 0,transparent 28%),radial-gradient(circle at 95% 20%,#e8e3ff 0,transparent 30%),#fff8fc;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding:22px 18px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{font:900 25px Quicksand;color:#d95e98;letter-spacing:-1px}
+.brand small{font:700 11px Nunito;color:#a78ca4;display:block;letter-spacing:1px}
+.pill{border:1px solid var(--line);background:#fff9;border-radius:99px;padding:10px 15px;color:var(--muted);font-weight:800}
+.hero{position:relative;overflow:hidden;border:1px solid #f7d8e8;border-radius:30px;padding:30px;background:linear-gradient(115deg,#ffe0ed,#f0eaff 70%,#fff4dc);box-shadow:var(--shadow);min-height:220px}
+.hero:after{content:"☁️　☁️";position:absolute;right:25px;top:18px;font-size:24px;opacity:.75}
+.hero h1{font:900 clamp(27px,5vw,42px) Quicksand;margin:5px 0 8px;max-width:620px}
+.hero p{margin:0;color:#8e6d89;font-weight:700}
+.mascots{position:absolute;right:35px;bottom:12px;font-size:clamp(54px,10vw,95px);filter:drop-shadow(0 8px 8px #b87c9925);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;margin-top:18px}
+.stack{display:grid;gap:18px}
+.card{background:#fffdfd;border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:var(--shadow)}
+.card h2{font:900 19px Quicksand;margin:0 0 14px}
+.sub{color:var(--muted);font-size:13px;font-weight:700}
+input,textarea{width:100%;border:1.5px solid #f1d6e4;border-radius:15px;padding:14px 15px;background:#fff;color:var(--ink);outline:none;margin:6px 0}
+input:focus,textarea:focus{border-color:#ed91b7;box-shadow:0 0 0 3px #fce4ef}
+textarea{min-height:88px;resize:vertical}
+.btn{background:linear-gradient(100deg,#ef78a8,#e9659c);color:white;padding:13px 18px;border-radius:15px;font-weight:900;box-shadow:0 7px 16px #e879a633}
+.btn.secondary{background:#f5eafa;color:#88658e;box-shadow:none}
+.btn.soft{background:#fff0f6;color:#cf6292;box-shadow:none}
+.btn.full{width:100%;margin-top:8px}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.stat{background:#fff5fa;border-radius:18px;padding:15px;text-align:center}
+.stat b{display:block;font:900 23px Quicksand;color:#d96599}
+.stat span{font-size:12px;color:var(--muted);font-weight:800}
+.feed{display:grid;gap:10px}
+.item{background:#fff6fa;border:1px solid #f8e3ed;border-radius:17px;padding:13px}
+.item b{display:block}
+.item p{margin:5px 0 0;white-space:pre-wrap}
+.empty{padding:18px;text-align:center;color:#aa91a5;background:#fff8fc;border-radius:16px;font-weight:700}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 0;padding-bottom:3px}
+.tab{white-space:nowrap;background:#fff;border:1px solid var(--line);color:#997d96;border-radius:99px;padding:10px 16px;font-weight:900}
+.tab.active{background:#ed79a8;color:white;border-color:#ed79a8}
+.auth{max-width:480px;margin:8vh auto;padding:30px}
+.auth .brand{font-size:30px}
+.status{font-size:13px;color:#b05d85;font-weight:800;min-height:20px;margin-top:8px}
+.assistant{background:linear-gradient(130deg,#f7efff,#fff1f7);border-radius:19px;padding:16px}
+.bubble{background:white;padding:13px;border-radius:16px;margin:8px 0;font-weight:700;line-height:1.5}
+.bottom{display:none}
+@media(max-width:760px){
+.wrap{padding:14px 12px 95px}
+.grid{grid-template-columns:1fr}
+.hero{padding:23px;min-height:205px}
+.mascots{right:17px;bottom:8px}
+.card{padding:18px}
+.top{margin-bottom:14px}
+.bottom{display:flex;position:fixed;bottom:10px;left:10px;right:10px;justify-content:space-around;background:#fffdf2ee;backdrop-filter:blur(14px);border:1px solid var(--line);padding:9px;border-radius:20px;box-shadow:var(--shadow);z-index:5}
+.bottom button{background:transparent;color:#987d96;font-weight:900;font-size:12px}
+.bottom button span{display:block;font-size:20px}
 }
 </style>
 </head>
-
 <body>
-<main>
 
-<header class="hero">
-<div style="font-size:42px">🐰 ☁️ 🧸</div>
-<h1>Amsss</h1>
-<p>दो दिलों की छोटी-सी प्यारी दुनिया 💗</p>
+<section id="authScreen" class="wrap">
+<div class="card auth">
+<div class="brand">Amsss 💗<small>OUR LITTLE WORLD</small></div>
+<div style="font-size:60px;text-align:center;margin:18px">🐰 💞 🧸</div>
+<h2 style="font:900 24px Quicksand;margin-bottom:5px">A tiny place for us</h2>
+<p class="sub">Login karo ya apna account banao ✨</p>
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
+<input id="password" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+<button class="btn full" id="loginBtn">Login 💗</button>
+<button class="btn secondary full" id="signupBtn">Create account</button>
+<div id="authStatus" class="status"></div>
+</div>
+</section>
+
+<main id="app" class="wrap hidden">
+<header class="top">
+<div class="brand">Amsss 💗<small>OUR LITTLE WORLD</small></div>
+<div class="row" style="flex:0 1 auto">
+<span class="pill" id="userLabel">Hi!</span>
+<button class="pill" id="logoutBtn">Logout</button>
+</div>
 </header>
 
-<section class="card" id="auth">
-<h2>Welcome 💕</h2>
-
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-
-<div class="grid">
-<button type="button" id="signup">Create account</button>
-<button type="button" class="alt" id="login">Login</button>
-</div>
+<section class="hero">
+<div class="sub">A LITTLE WORLD MADE FOR TWO ✨</div>
+<h1 id="greeting">Hello, lovebirds! 🌷</h1>
+<p>Yahan sirf humari chhoti si duniya hai.</p>
+<div class="mascots">🐰💗🧸</div>
 </section>
 
-<section class="card hidden" id="app">
+<nav class="tabs">
+<button class="tab active" data-tab="home">🏡 Home</button>
+<button class="tab" data-tab="love">💌 Love notes</button>
+<button class="tab" data-tab="memories">📸 Memories</button>
+<button class="tab" data-tab="assistant">🐰 Love buddy</button>
+</nav>
 
-<h2>Hi, <span id="hello">there</span>! 🌷</h2>
+<section id="homeTab" class="grid">
+<div class="stack">
+<div class="card">
+<h2>🌷 Your little profile</h2>
+<p class="sub">Naam save karo, welcome screen par dikhega.</p>
+<input id="profileName" placeholder="Your name">
+<button id="saveName" class="btn">Save my name</button>
+<div id="nameStatus" class="status"></div>
+</div>
 
-<input id="name" placeholder="Your name">
-<button type="button" id="saveName">Save name</button>
-
-<hr>
-
-<h3>Connect your couple 💞</h3>
-
+<div class="card">
+<h2>💞 Our little connection</h2>
+<p class="sub">Dono phones par same Couple ID use karo.</p>
 <input id="coupleId" placeholder="Couple ID (same on both phones)">
-<button type="button" id="connect">Connect</button>
-
-<p class="muted" id="coupleStatus">Not connected</p>
-
-<div class="card">
-<h3>Our anniversary 🎂</h3>
-<input id="annTitle" placeholder="Title">
-<input id="annDate" type="date">
-<textarea id="annNote" placeholder="A little note..."></textarea>
-<button type="button" id="saveAnn">Save anniversary</button>
-<p id="countdown"></p>
+<button id="connectBtn" class="btn">Connect our world 💗</button>
+<p id="connectStatus" class="status">Not connected yet</p>
 </div>
 
 <div class="card">
-<h3>Love note 💌</h3>
-<textarea id="noteText" placeholder="Write a sweet note..."></textarea>
-<button type="button" id="addNote">Send note</button>
-<div id="notes"></div>
+<h2>🎂 Our anniversary</h2>
+<div class="row">
+<div class="stat"><b id="daysLeft">—</b><span>DAYS TO GO</span></div>
+<div class="stat"><b id="annivTitle">Our day</b><span>OUR SPECIAL DATE</span></div>
+</div>
+<input id="annivName" placeholder="Anniversary title">
+<input id="annivDate" type="date">
+<textarea id="annivNote" placeholder="A little note for this special day..."></textarea>
+<button id="saveAnniv" class="btn full">Save our date 🌷</button>
+<div id="annivStatus" class="status"></div>
+</div>
 </div>
 
+<div class="stack">
 <div class="card">
-<h3>Memories 📖</h3>
-<textarea id="memoryText" placeholder="Write a memory..."></textarea>
-<button type="button" id="addMemory">Save memory</button>
-<div id="memories"></div>
+<h2>🥺 Send a little “miss you”</h2>
+<p class="sub">Ye app ke andar partner ke feed mein dikhega jab woh app kholegi.</p>
+<button id="missBtn" class="btn full">I miss you 💗</button>
+<div id="missStatus" class="status"></div>
 </div>
-
 <div class="card">
-<h3>Miss you ping 🐻</h3>
-<button type="button" class="alt" id="ping">Send a Miss You 💗</button>
-<div id="pings"></div>
+<h2>🌸 Recent moments</h2>
+<div id="recentFeed" class="feed"><div class="empty">Connect your couple ID to see your moments.</div></div>
 </div>
-
-<button type="button" id="logout">Logout</button>
-
+</div>
 </section>
 
-<p id="status">Connecting to Firebase...</p>
+<section id="loveTab" class="hidden">
+<div class="card">
+<h2>💌 A little love note</h2>
+<textarea id="noteText" placeholder="Write something sweet..."></textarea>
+<button id="sendNote" class="btn">Send love note 💗</button>
+<div id="noteStatus" class="status"></div>
+<h2 style="margin-top:22px">Letters from us</h2>
+<div id="notesFeed" class="feed"></div>
+</div>
+</section>
 
-<footer class="hero">
-<small>Made with care · Amsss 💗</small>
-</footer>
+<section id="memoriesTab" class="hidden">
+<div class="card">
+<h2>📸 Our memory corner</h2>
+<p class="sub">Photo URL ya image link paste karke memory save karo. Firebase Storage upload is version mein enabled nahi hai.</p>
+<input id="memoryUrl" placeholder="Image URL (optional)">
+<textarea id="memoryText" placeholder="What should we remember about this moment?"></textarea>
+<button id="saveMemory" class="btn">Save memory 🌷</button>
+<div id="memoryStatus" class="status"></div>
+<div id="memoriesFeed" class="feed" style="margin-top:15px"></div>
+</div>
+</section>
 
+<section id="assistantTab" class="hidden">
+<div class="card">
+<h2>🐰 Your little love buddy</h2>
+<div class="assistant">
+<div style="font-size:40px">🐰💗</div>
+<div class="bubble" id="assistantReply">Hi! Main tumhari chhoti si love buddy hoon. Batao, aaj kiski yaad aa rahi hai? 🌷</div>
+<div class="row">
+<button class="btn soft" data-reply="miss">I miss them 🥺</button>
+<button class="btn soft" data-reply="love">Say something sweet 💗</button>
+<button class="btn soft" data-reply="smile">Make me smile 🌈</button>
+</div>
+</div>
+</div>
+</section>
 </main>
 
+<div class="bottom hidden" id="mobileNav">
+<button data-tab="home"><span>🏡</span>Home</button>
+<button data-tab="love"><span>💌</span>Notes</button>
+<button data-tab="memories"><span>📸</span>Memories</button>
+<button data-tab="assistant"><span>🐰</span>Buddy</button>
+</div>
+
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
-}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
+getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-getFirestore,
-doc,
-setDoc,
-getDoc,
-addDoc,
-collection,
-onSnapshot,
-serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-// FIREBASE CONFIG
+getFirestore,doc,getDoc,setDoc,collection,addDoc,
+onSnapshot,query,orderBy,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyDPFu2nwueYx5ub57FPoaCxTzwpVPLC-Xo",
- authDomain: "amsss-app.firebaseapp.com",
- projectId: "amsss-app",
- storageBucket: "amsss-app.firebasestorage.app",
- messagingSenderId: "1085264337215",
- appId: "1:1085264337215:web:ded15c488759ec4c389b8a"
+apiKey: "AIzaSyDPFu2nwueYx5ub57FPoaCxTzwpVPLC-Xo",
+authDomain: "amsss-app.firebaseapp.com",
+projectId: "amsss-app",
+storageBucket: "amsss-app.firebasestorage.app",
+messagingSenderId: "1085264337215",
+appId: "1:1085264337215:web:ded15c488759ec4c389b8a"
 };
 
-// INITIALIZE
+const appFB=initializeApp(firebaseConfig);
+const auth=getAuth(appFB);
+const db=getFirestore(appFB);
+const $=id=>document.getElementById(id);
+let currentUser=null,couple=null,unsubscribers=[];
 
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
+function status(id,msg){$(id).textContent=msg}
 
-const $ = id => document.getElementById(id);
-
-let cid = "";
-let unsubs = [];
-
-function status(message){
- $("status").textContent = message;
+function friendlyError(e){
+const c=e?.code||"";
+const map={
+"auth/operation-not-allowed":"Firebase Authentication mein Email/Password enable karo.",
+"auth/unauthorized-domain":"Firebase Auth → Authorized domains mein veer-28x.github.io add karo.",
+"auth/email-already-in-use":"Ye email pehle se registered hai. Login karo.",
+"auth/weak-password":"Password kam se kam 6 characters ka rakho.",
+"auth/invalid-credential":"Email ya password sahi nahi hai.",
+"auth/invalid-email":"Email address check karo.",
+"permission-denied":"Firestore permission denied: Couple document ke members array mein tumhara UID hona chahiye.",
+"unavailable":"Network/Firebase temporarily unavailable."
+};
+return map[c]||e?.message||"Something went wrong. Dobara try karo.";
 }
-
-function clean(){
- unsubs.forEach(fn => fn());
- unsubs = [];
-}
-
-// SIGNUP
-
-$("signup").addEventListener("click", async () => {
-
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if(!email || !password){
-  return status("Email और password डालो।");
- }
-
- if(password.length < 6){
-  return status("Password कम से कम 6 characters का होना चाहिए।");
- }
-
- try{
-  status("Creating account...");
-
-  await createUserWithEmailAndPassword(
-   auth,
-   email,
-   password
-  );
-
-  status("Account created successfully 💗");
-
- }catch(error){
-  status("Signup error: " + error.message);
- }
-
-});
 
 // LOGIN
+$("loginBtn").onclick=async()=>{
+try{
+status("authStatus","Logging in...");
+await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+status("authStatus","");
+}catch(e){
+status("authStatus",friendlyError(e));
+}
+};
 
-$("login").addEventListener("click", async () => {
+// CREATE ACCOUNT
+$("signupBtn").onclick=async()=>{
+try{
+status("authStatus","Creating account...");
+await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+status("authStatus","");
+}catch(e){
+status("authStatus",friendlyError(e));
+}
+};
 
- const email = $("email").value.trim();
- const password = $("password").value;
+$("logoutBtn").onclick=()=>signOut(auth);
 
- if(!email || !password){
-  return status("Email और password डालो।");
- }
+onAuthStateChanged(auth,async u=>{
+currentUser=u;
+$("authScreen").classList.toggle("hidden",!!u);
+$("app").classList.toggle("hidden",!u);
+$("mobileNav").classList.toggle("hidden",!u);
 
- try{
-  status("Logging in...");
+if(!u){stopFeeds();return}
 
-  await signInWithEmailAndPassword(
-   auth,
-   email,
-   password
-  );
+$("userLabel").textContent=u.email||"Our account";
 
-  status("Login successful 💗");
-
- }catch(error){
-  status("Login error: " + error.message);
- }
-
+try{
+const s=await getDoc(doc(db,"users",u.uid));
+if(s.exists()){
+const d=s.data();
+$("profileName").value=d.name||"";
+$("greeting").textContent=`Hi, ${d.name||"love"}! 🌷`;
+if(d.coupleId){
+$("coupleId").value=d.coupleId;
+await connectCouple(d.coupleId,false);
+}
+}
+}catch(e){
+status("connectStatus",friendlyError(e));
+}
 });
 
-// LOGOUT
+$("saveName").onclick=async()=>{
+const name=$("profileName").value.trim();
+if(!name){status("nameStatus","Naam likho.");return}
+try{
+await setDoc(doc(db,"users",currentUser.uid),{name},{merge:true});
+$("greeting").textContent=`Hi, ${name}! 🌷`;
+status("nameStatus","Name saved 💗");
+}catch(e){
+status("nameStatus",friendlyError(e));
+}
+};
 
-$("logout").addEventListener("click", async () => {
+$("connectBtn").onclick=()=>connectCouple($("coupleId").value.trim(),true);
 
- try{
-  clean();
-  cid = "";
-  await signOut(auth);
-  status("Logged out.");
- }catch(error){
-  status(error.message);
- }
-
-});
-
-// AUTH STATE
-
-onAuthStateChanged(auth, async user => {
-
- clean();
-
- $("auth").classList.toggle("hidden", !!user);
- $("app").classList.toggle("hidden", !user);
-
- if(!user) return;
-
- try{
-
-  const userRef = doc(db,"users",user.uid);
-  const snap = await getDoc(userRef);
-
-  $("name").value = snap.exists()
-   ? snap.data().name || ""
-   : "";
-
-  $("hello").textContent =
-   $("name").value || "there";
-
-  status("Signed in as " + user.email);
-
- }catch(error){
-  status("Profile error: " + error.message);
- }
-
-});
-
-// SAVE PROFILE
-
-$("saveName").addEventListener("click", async () => {
-
- const user = auth.currentUser;
-
- if(!user) return;
-
- try{
-
-  const name = $("name").value.trim();
-
-  await setDoc(
-   doc(db,"users",user.uid),
-   {name},
-   {merge:true}
-  );
-
-  $("hello").textContent = name || "there";
-
-  status("Name saved 💗");
-
- }catch(error){
-  status(error.message);
- }
-
-});
-
-// LIVE FEED
-
-function feed(sub,target){
-
- const ref = collection(
-  db,
-  "couples",
-  cid,
-  sub
- );
-
- const unsubscribe = onSnapshot(
-  ref,
-  snapshot => {
-
-   $(target).innerHTML = "";
-
-   const records = snapshot.docs.sort(
-    (a,b) =>
-     (b.data().createdAt?.seconds || 0) -
-     (a.data().createdAt?.seconds || 0)
-   );
-
-   records.forEach(item => {
-
-    const element = document.createElement("div");
-    element.className = "item";
-
-    element.textContent =
-     item.data().text ||
-     item.data().message ||
-     "💗";
-
-    $(target).append(element);
-
-   });
-
-  },
-  error => status("Feed error: " + error.message)
- );
-
- unsubs.push(unsubscribe);
+async function connectCouple(id,show){
+if(!id){status("connectStatus","Couple ID likho.");return}
+try{
+status("connectStatus","Connecting...");
+const ref=doc(db,"couples",id);
+const snap=await getDoc(ref);
+if(!snap.exists()){
+status("connectStatus","Couple document Firebase Console mein nahi mila. Rules mat badlo.");
+return;
+}
+const members=snap.data().members||[];
+if(!members.includes(currentUser.uid)){
+status("connectStatus","Is couple document ke members array mein tumhara UID nahi hai.");
+return;
+}
+couple=id;
+await setDoc(doc(db,"users",currentUser.uid),{coupleId:id},{merge:true});
+status("connectStatus","Connected! Your little world is ready 💗");
+startFeeds();
+const a=await getDoc(doc(db,"couples",id,"settings","anniversary"));
+if(a.exists()){
+const d=a.data();
+$("annivName").value=d.title||"";
+$("annivDate").value=d.date||"";
+$("annivNote").value=d.note||"";
+renderAnniv(d);
+}
+}catch(e){
+status("connectStatus",friendlyError(e));
+}
 }
 
-// CONNECT COUPLE
-
-$("connect").addEventListener("click", async () => {
-
- const user = auth.currentUser;
-
- cid = $("coupleId").value.trim();
-
- if(!user || !cid){
-  return status("Login करो और Couple ID डालो।");
- }
-
- try{
-
-  status("Connecting couple...");
-
-  const snap = await getDoc(
-   doc(db,"couples",cid)
-  );
-
-  if(
-   !snap.exists() ||
-   !Array.isArray(snap.data().members) ||
-   !snap.data().members.includes(user.uid)
-  ){
-
-   return status(
-    "Couple document missing या UID members में नहीं है। Firebase Console में couples/" +
-    cid +
-    " document के members Array में दोनों UIDs जोड़ो।"
-   );
-
-  }
-
-  clean();
-
-  $("coupleStatus").textContent =
-   "Connected: " + cid;
-
-  feed("notes","notes");
-  feed("memories","memories");
-  feed("pings","pings");
-
-  const anniversary = await getDoc(
-   doc(db,"couples",cid,"settings","anniversary")
-  );
-
-  if(anniversary.exists()){
-
-   const data = anniversary.data();
-
-   $("annTitle").value = data.title || "";
-   $("annDate").value = data.date || "";
-   $("annNote").value = data.note || "";
-
-   showCountdown(data.date);
-
-  }
-
-  status("Couple connected successfully 💗");
-
- }catch(error){
-
-  status("Connect error: " + error.message);
-
- }
-
-});
-
-// ADD DATA
-
-async function addData(sub,text){
-
- if(!cid){
-  return status("पहले Couple Connect करो।");
- }
-
- if(!text.trim()){
-  return status("कुछ लिखो पहले।");
- }
-
- try{
-
-  await addDoc(
-   collection(db,"couples",cid,sub),
-   {
-    text:text.trim(),
-    createdAt:serverTimestamp(),
-    uid:auth.currentUser.uid
-   }
-  );
-
-  status("Saved successfully 💗");
-
- }catch(error){
-
-  status("Save error: " + error.message);
-
- }
-
+function stopFeeds(){
+unsubscribers.forEach(f=>f());
+unsubscribers=[];
+couple=null;
 }
 
-// LOVE NOTE
+function startFeeds(){
+stopFeeds();
+couple=$("coupleId").value.trim();
 
-$("addNote").addEventListener("click", async () => {
-
- await addData("notes",$("noteText").value);
-
- $("noteText").value = "";
-
+for(const [sub,target] of [
+["notes","notesFeed"],
+["memories","memoriesFeed"],
+["pings","recentFeed"]
+]){
+const q=query(collection(db,"couples",couple,sub),orderBy("createdAt","desc"));
+const unsub=onSnapshot(q,snap=>{
+const el=$(target);
+el.innerHTML="";
+const docs=snap.docs.slice(0,30);
+if(!docs.length){
+el.innerHTML='<div class="empty">Abhi yahan kuch nahi. Pehla moment add karo 💗</div>';
+return;
+}
+docs.forEach(ds=>{
+const d=ds.data();
+const item=document.createElement("article");
+item.className="item";
+const b=document.createElement("b");
+b.textContent=d.fromName||d.from||d.sender||"Someone special";
+const p=document.createElement("p");
+p.textContent=d.text||d.message||d.caption||"Miss you 💗";
+item.append(b,p);
+if(d.imageUrl){
+const im=document.createElement("img");
+im.src=d.imageUrl;
+im.alt="Shared memory";
+im.style="max-width:100%;border-radius:12px;margin-top:9px";
+im.onerror=()=>im.remove();
+item.append(im);
+}
+el.append(item);
 });
-
-// MEMORY
-
-$("addMemory").addEventListener("click", async () => {
-
- await addData("memories",$("memoryText").value);
-
- $("memoryText").value = "";
-
-});
-
-// MISS YOU
-
-$("ping").addEventListener("click", async () => {
-
- await addData("pings","Miss you 💗");
-
-});
-
-// ANNIVERSARY COUNTDOWN
-
-function showCountdown(date){
-
- if(!date) return;
-
- const today = new Date();
- const parts = date.split("-").map(Number);
-
- if(parts.length !== 3) return;
-
- let next = new Date(
-  today.getFullYear(),
-  parts[1]-1,
-  parts[2]
- );
-
- if(next < new Date(today.getFullYear(),today.getMonth(),today.getDate())){
-  next.setFullYear(today.getFullYear()+1);
- }
-
- const days = Math.ceil(
-  (next - new Date(today.getFullYear(),today.getMonth(),today.getDate()))
-  / 86400000
- );
-
- $("countdown").textContent =
-  days === 0
-   ? "आज हमारा Anniversary है! 💗"
-   : days + " days until our anniversary 💕";
-
+},e=>status("connectStatus",friendlyError(e)));
+unsubscribers.push(unsub);
+}
 }
 
-// SAVE ANNIVERSARY
+$("saveAnniv").onclick=async()=>{
+if(!couple){status("annivStatus","Pehle couple connect karo.");return}
+const d={
+title:$("annivName").value.trim()||"Our day",
+date:$("annivDate").value,
+note:$("annivNote").value.trim()
+};
+if(!d.date){status("annivStatus","Date select karo.");return}
+try{
+await setDoc(doc(db,"couples",couple,"settings","anniversary"),d,{merge:true});
+renderAnniv(d);
+status("annivStatus","Our special date saved 💗");
+}catch(e){
+status("annivStatus",friendlyError(e));
+}
+};
 
-$("saveAnn").addEventListener("click", async () => {
+function renderAnniv(d){
+$("annivTitle").textContent=d.title||"Our day";
+if(!d.date)return;
+const today=new Date();
+today.setHours(0,0,0,0);
+const [y,m,day]=d.date.split("-").map(Number);
+let next=new Date(today.getFullYear(),m-1,day);
+if(next<today)next.setFullYear(next.getFullYear()+1);
+$("daysLeft").textContent=Math.ceil((next-today)/86400000);
+}
 
- if(!cid){
-  return status("पहले Couple Connect करो।");
- }
+async function addFeed(sub,data,statusId){
+if(!couple){status(statusId,"Pehle couple connect karo.");return}
+try{
+await addDoc(collection(db,"couples",couple,sub),{
+...data,
+fromName:currentUser.email||"Your person",
+createdAt:serverTimestamp()
+});
+status(statusId,"Sent with love 💗");
+}catch(e){
+status(statusId,friendlyError(e));
+}
+}
 
- try{
+$("sendNote").onclick=async()=>{
+const text=$("noteText").value.trim();
+if(!text){status("noteStatus","Pehle note likho.");return}
+await addFeed("notes",{text},"noteStatus");
+$("noteText").value="";
+};
 
-  const data = {
-   title:$("annTitle").value,
-   date:$("annDate").value,
-   note:$("annNote").value
-  };
+$("missBtn").onclick=()=>addFeed("pings",{text:"I miss you so much 🥺💗"},"missStatus");
 
-  await setDoc(
-   doc(db,"couples",cid,"settings","anniversary"),
-   data,
-   {merge:true}
-  );
+$("saveMemory").onclick=async()=>{
+const text=$("memoryText").value.trim();
+const imageUrl=$("memoryUrl").value.trim();
+if(!text&&!imageUrl){
+status("memoryStatus","Memory ka note ya image URL add karo.");
+return;
+}
+await addFeed("memories",{caption:text,text,imageUrl},"memoryStatus");
+$("memoryText").value="";
+$("memoryUrl").value="";
+};
 
-  showCountdown(data.date);
+const replies={
+miss:[
+"Jab kisi ki yaad aaye, ek pyara sa message bhej do. Chhoti si baat bhi din bana sakti hai. 💌",
+"Distance ho sakta hai, par care dikhane ke chhote tareeke hamesha paas rakhte hain. 🐰"
+],
+love:[
+"Tum dono ki chhoti-chhoti memories hi is duniya ki sabse pyaari cheez hain. 💗",
+"Ek sweet reminder: pyaar sirf bade words nahi, roz ki care bhi hai. 🌷"
+],
+smile:[
+"Aaj ka mission: ek dusre ko hasana. Teddy ne order diya hai. 🧸",
+"Bunny bol raha hai: paani piyo, smile karo, aur apne special person ko hi bhejo. 🐰"
+]
+};
 
-  status("Anniversary saved 💗");
-
- }catch(error){
-
-  status("Anniversary error: " + error.message);
-
- }
-
+document.querySelectorAll("[data-reply]").forEach(b=>{
+b.onclick=()=>{
+const a=replies[b.dataset.reply];
+$("assistantReply").textContent=a[Math.floor(Math.random()*a.length)];
+};
 });
 
+function switchTab(t){
+["home","love","memories","assistant"].forEach(x=>{
+$(x+"Tab").classList.toggle("hidden",x!==t);
+});
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.toggle("active",b.dataset.tab===t);
+});
+}
+
+document.querySelectorAll("[data-tab]").forEach(b=>{
+b.onclick=()=>switchTab(b.dataset.tab);
+});
 </script>
 </body>
 </html>
