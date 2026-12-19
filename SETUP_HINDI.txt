@@ -1,0 +1,24 @@
+AMSSS — FREE GITHUB PAGES SETUP
+
+1) ZIP extract करें.
+2) index.html और यह SETUP_HINDI.txt GitHub repository के ROOT में upload करें.
+3) GitHub repo Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4) Firebase Console > Authentication > Settings > Authorized domains में अपना GitHub Pages hostname जोड़ें (उदाहरण: username.github.io).
+5) Firebase Authentication में Email/Password enabled होना चाहिए.
+6) Firestore Rules को न बदलें.
+
+IMPORTANT — COUPLE PAIRING
+मौजूदा Firestore Rules parent couples/{coupleId} document को app से create करने नहीं देते.
+Firebase Console > Firestore Database में manually:
+- Collection: couples
+- Document ID: app में डाला गया exact Couple ID
+- Field: members (Array) — दोनों Firebase Authentication user UIDs को String के रूप में जोड़ें.
+फिर दोनों फोन पर वही Couple ID डालकर Connect करें.
+UID किसी सार्वजनिक जगह पोस्ट न करें. Password/OTP कभी share न करें.
+
+LIMITATIONS
+- यह build Firebase Auth + Firestore इस्तेमाल करता है.
+- Photo upload/sync और true push notifications शामिल नहीं हैं.
+- Miss You pings Firestore में save होते हैं; दूसरा व्यक्ति app खोले/online हो तो दिखेंगे.
+- इसे HTTPS hosting (जैसे GitHub Pages) पर चलाएँ; Acode का file preview Firebase modules के लिए भरोसेमंद नहीं है.
+- ZIP/JS syntax validation live Firebase login या दो फोन पर end-to-end test का विकल्प नहीं है.
