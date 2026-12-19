@@ -1,57 +1,584 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amsss 💗</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(145deg,#fff0f6,#f4eaff);color:#57364b;min-height:100vh}
-main{max-width:760px;margin:auto;padding:22px}.hero{text-align:center;padding:22px 10px}.hero h1{font-size:42px;margin:4px;color:#e35c91}.card{background:#ffffffd9;border:1px solid #ffd2e2;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 28px #b85c8520}
-input,textarea,button{font:inherit;border-radius:12px;padding:12px;border:1px solid #efc3d5;width:100%;margin:6px 0}button{background:#e96d9c;color:white;font-weight:700;border:0;cursor:pointer}button.alt{background:#9d7bc5}small,.muted{color:#896b7d}.hidden{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
-#status{padding:10px;border-radius:12px;background:#fff4f8;white-space:pre-wrap}
-.item{padding:10px;border-radius:12px;background:#fff5f8;margin:8px 0;overflow-wrap:anywhere}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:system-ui,Arial,sans-serif;
+ background:linear-gradient(145deg,#fff0f6,#f4eaff);
+ color:#57364b;
+ min-height:100vh;
+}
+main{max-width:760px;margin:auto;padding:22px}
+.hero{text-align:center;padding:22px 10px}
+.hero h1{font-size:42px;margin:4px;color:#e35c91}
+.card{
+ background:#ffffffd9;
+ border:1px solid #ffd2e2;
+ border-radius:22px;
+ padding:18px;
+ margin:14px 0;
+ box-shadow:0 8px 28px #b85c8520;
+}
+input,textarea,button{
+ font:inherit;
+ border-radius:12px;
+ padding:12px;
+ border:1px solid #efc3d5;
+ width:100%;
+ margin:6px 0;
+}
+button{
+ background:#e96d9c;
+ color:white;
+ font-weight:700;
+ border:0;
+ cursor:pointer;
+}
+button.alt{background:#9d7bc5}
+small,.muted{color:#896b7d}
+.hidden{display:none}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+}
+#status{
+ padding:10px;
+ border-radius:12px;
+ background:#fff4f8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.item{
+ padding:10px;
+ border-radius:12px;
+ background:#fff5f8;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
 </style>
 </head>
-<body><main>
-<header class="hero"><div style="font-size:42px">🐰 ☁️ 🧸</div><h1>Amsss</h1><p>दो दिलों की छोटी-सी प्यारी दुनिया 💗</p></header>
+
+<body>
+<main>
+
+<header class="hero">
+<div style="font-size:42px">🐰 ☁️ 🧸</div>
+<h1>Amsss</h1>
+<p>दो दिलों की छोटी-सी प्यारी दुनिया 💗</p>
+</header>
+
 <section class="card" id="auth">
-<h2>Welcome 💕</h2><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
-<div class="grid"><button id="signup">Create account</button><button class="alt" id="login">Login</button></div>
+<h2>Welcome 💕</h2>
+
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<div class="grid">
+<button type="button" id="signup">Create account</button>
+<button type="button" class="alt" id="login">Login</button>
+</div>
 </section>
+
 <section class="card hidden" id="app">
+
 <h2>Hi, <span id="hello">there</span>! 🌷</h2>
-<input id="name" placeholder="Your name"><button id="saveName">Save name</button>
-<hr style="border:0;border-top:1px solid #f4d5e1">
-<h3>Connect your couple 💞</h3><input id="coupleId" placeholder="Couple ID (same on both phones)"><button id="connect">Connect</button>
+
+<input id="name" placeholder="Your name">
+<button type="button" id="saveName">Save name</button>
+
+<hr>
+
+<h3>Connect your couple 💞</h3>
+
+<input id="coupleId" placeholder="Couple ID (same on both phones)">
+<button type="button" id="connect">Connect</button>
+
 <p class="muted" id="coupleStatus">Not connected</p>
-<div class="card"><h3>Our anniversary 🎂</h3><input id="annTitle" placeholder="Title (e.g. Our Day)"><input id="annDate" type="date"><textarea id="annNote" placeholder="A little note..."></textarea><button id="saveAnn">Save anniversary</button><p id="countdown"></p></div>
-<div class="card"><h3>Love note 💌</h3><textarea id="noteText" placeholder="Write a sweet note..."></textarea><button id="addNote">Send note</button><div id="notes"></div></div>
-<div class="card"><h3>Memories 📖</h3><textarea id="memoryText" placeholder="Write a memory..."></textarea><button id="addMemory">Save memory</button><div id="memories"></div></div>
-<div class="card"><h3>Miss you ping 🐻</h3><button class="alt" id="ping">Send a Miss You 💗</button><div id="pings"></div></div>
-<button id="logout">Logout</button>
+
+<div class="card">
+<h3>Our anniversary 🎂</h3>
+<input id="annTitle" placeholder="Title">
+<input id="annDate" type="date">
+<textarea id="annNote" placeholder="A little note..."></textarea>
+<button type="button" id="saveAnn">Save anniversary</button>
+<p id="countdown"></p>
+</div>
+
+<div class="card">
+<h3>Love note 💌</h3>
+<textarea id="noteText" placeholder="Write a sweet note..."></textarea>
+<button type="button" id="addNote">Send note</button>
+<div id="notes"></div>
+</div>
+
+<div class="card">
+<h3>Memories 📖</h3>
+<textarea id="memoryText" placeholder="Write a memory..."></textarea>
+<button type="button" id="addMemory">Save memory</button>
+<div id="memories"></div>
+</div>
+
+<div class="card">
+<h3>Miss you ping 🐻</h3>
+<button type="button" class="alt" id="ping">Send a Miss You 💗</button>
+<div id="pings"></div>
+</div>
+
+<button type="button" id="logout">Logout</button>
+
 </section>
-<p id="status">Firebase connection will start when hosted on HTTPS.</p>
-<footer class="hero"><small>Made with care · Amsss 💗</small></footer>
+
+<p id="status">Connecting to Firebase...</p>
+
+<footer class="hero">
+<small>Made with care · Amsss 💗</small>
+</footer>
+
 </main>
+
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,addDoc,collection,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyDPFu2nwueYx5ub57FPoaCxTzwpVPLC-Xo",authDomain:"amsss-app.firebaseapp.com",projectId:"amsss-app",storageBucket:"amsss-app.firebasestorage.app",messagingSenderId:"1085264337215",appId:"1:1085264337215:web:ded15c488759ec4c389b8a"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);let cid="",unsubs=[];
-function status(s){$("status").textContent=s}
-function clean(){unsubs.forEach(f=>f());unsubs=[]}
-$("signup").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);status("Account created.")}catch(e){status(e.message)}};
-$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);status("Logged in.")}catch(e){status(e.message)}};
-$("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async u=>{clean();$("auth").classList.toggle("hidden",!!u);$("app").classList.toggle("hidden",!u);if(!u)return;try{let s=await getDoc(doc(db,"users",u.uid));$("name").value=s.exists()?s.data().name||"":"";$("hello").textContent=$("name").value||"there";status("Signed in as "+u.email)}catch(e){status(e.message)}});
-$("saveName").onclick=async()=>{let u=auth.currentUser;if(!u)return;try{await setDoc(doc(db,"users",u.uid),{name:$("name").value.trim()},{merge:true});$("hello").textContent=$("name").value.trim()||"there";status("Name saved.")}catch(e){status(e.message)}};
-function feed(sub,target){let q=collection(db,"couples",cid,sub);unsubs.push(onSnapshot(q,s=>{$(target).innerHTML="";s.docs.sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)).forEach(d=>{let x=document.createElement("div");x.className="item";x.textContent=d.data().text||d.data().message||"💗";$(target).append(x)})},e=>status(e.message)))}
-$("connect").onclick=async()=>{let u=auth.currentUser;cid=$("coupleId").value.trim();if(!u||!cid)return status("Login and enter Couple ID.");try{let s=await getDoc(doc(db,"couples",cid));if(!s.exists()||!Array.isArray(s.data().members)||!s.data().members.includes(u.uid))return status("Couple document missing or this account UID is not in members. Firebase Console में couples/"+cid document बनाकर दोनों UIDs members array में जोड़ें.");clean();$("coupleStatus").textContent="Connected: "+cid;feed("notes","notes");feed("memories","memories");feed("pings","pings");let a=await getDoc(doc(db,"couples",cid,"settings","anniversary"));if(a.exists()){let d=a.data();$("annTitle").value=d.title||"";$("annDate").value=d.date||"";$("annNote").value=d.note||"";showCountdown(d.date)}status("Couple connected.")}catch(e){status(e.message)}};
-async function add(sub,text){if(!cid)return status("पहले Connect करो.");if(!text.trim())return;try{await addDoc(collection(db,"couples",cid,sub),{text:text.trim(),createdAt:serverTimestamp(),uid:auth.currentUser.uid});status("Saved 💗")}catch(e){status(e.message)}}
-$("addNote").onclick=()=>add("notes",$("noteText").value).then(()=>$("noteText").value="");
-$("addMemory").onclick=()=>add("memories",$("memoryText").value).then(()=>$("memoryText").value="");
-$("ping").onclick=()=>add("pings","Miss you 💗");
-function showCountdown(date){if(!date)return;$("countdown").textContent="Next anniversary: "+date}
-$("saveAnn").onclick=async()=>{if(!cid)return status("पहले Connect करो.");try{let d={title:$("annTitle").value,date:$("annDate").value,note:$("annNote").value};await setDoc(doc(db,"couples",cid,"settings","anniversary"),d,{merge:true});showCountdown(d.date);status("Anniversary saved.")}catch(e){status(e.message)}};
-</script></body></html>
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+getDoc,
+addDoc,
+collection,
+onSnapshot,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// FIREBASE CONFIG
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDPFu2nwueYx5ub57FPoaCxTzwpVPLC-Xo",
+ authDomain: "amsss-app.firebaseapp.com",
+ projectId: "amsss-app",
+ storageBucket: "amsss-app.firebasestorage.app",
+ messagingSenderId: "1085264337215",
+ appId: "1:1085264337215:web:ded15c488759ec4c389b8a"
+};
+
+// INITIALIZE
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+const $ = id => document.getElementById(id);
+
+let cid = "";
+let unsubs = [];
+
+function status(message){
+ $("status").textContent = message;
+}
+
+function clean(){
+ unsubs.forEach(fn => fn());
+ unsubs = [];
+}
+
+// SIGNUP
+
+$("signup").addEventListener("click", async () => {
+
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || !password){
+  return status("Email और password डालो।");
+ }
+
+ if(password.length < 6){
+  return status("Password कम से कम 6 characters का होना चाहिए।");
+ }
+
+ try{
+  status("Creating account...");
+
+  await createUserWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
+
+  status("Account created successfully 💗");
+
+ }catch(error){
+  status("Signup error: " + error.message);
+ }
+
+});
+
+// LOGIN
+
+$("login").addEventListener("click", async () => {
+
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || !password){
+  return status("Email और password डालो।");
+ }
+
+ try{
+  status("Logging in...");
+
+  await signInWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
+
+  status("Login successful 💗");
+
+ }catch(error){
+  status("Login error: " + error.message);
+ }
+
+});
+
+// LOGOUT
+
+$("logout").addEventListener("click", async () => {
+
+ try{
+  clean();
+  cid = "";
+  await signOut(auth);
+  status("Logged out.");
+ }catch(error){
+  status(error.message);
+ }
+
+});
+
+// AUTH STATE
+
+onAuthStateChanged(auth, async user => {
+
+ clean();
+
+ $("auth").classList.toggle("hidden", !!user);
+ $("app").classList.toggle("hidden", !user);
+
+ if(!user) return;
+
+ try{
+
+  const userRef = doc(db,"users",user.uid);
+  const snap = await getDoc(userRef);
+
+  $("name").value = snap.exists()
+   ? snap.data().name || ""
+   : "";
+
+  $("hello").textContent =
+   $("name").value || "there";
+
+  status("Signed in as " + user.email);
+
+ }catch(error){
+  status("Profile error: " + error.message);
+ }
+
+});
+
+// SAVE PROFILE
+
+$("saveName").addEventListener("click", async () => {
+
+ const user = auth.currentUser;
+
+ if(!user) return;
+
+ try{
+
+  const name = $("name").value.trim();
+
+  await setDoc(
+   doc(db,"users",user.uid),
+   {name},
+   {merge:true}
+  );
+
+  $("hello").textContent = name || "there";
+
+  status("Name saved 💗");
+
+ }catch(error){
+  status(error.message);
+ }
+
+});
+
+// LIVE FEED
+
+function feed(sub,target){
+
+ const ref = collection(
+  db,
+  "couples",
+  cid,
+  sub
+ );
+
+ const unsubscribe = onSnapshot(
+  ref,
+  snapshot => {
+
+   $(target).innerHTML = "";
+
+   const records = snapshot.docs.sort(
+    (a,b) =>
+     (b.data().createdAt?.seconds || 0) -
+     (a.data().createdAt?.seconds || 0)
+   );
+
+   records.forEach(item => {
+
+    const element = document.createElement("div");
+    element.className = "item";
+
+    element.textContent =
+     item.data().text ||
+     item.data().message ||
+     "💗";
+
+    $(target).append(element);
+
+   });
+
+  },
+  error => status("Feed error: " + error.message)
+ );
+
+ unsubs.push(unsubscribe);
+}
+
+// CONNECT COUPLE
+
+$("connect").addEventListener("click", async () => {
+
+ const user = auth.currentUser;
+
+ cid = $("coupleId").value.trim();
+
+ if(!user || !cid){
+  return status("Login करो और Couple ID डालो।");
+ }
+
+ try{
+
+  status("Connecting couple...");
+
+  const snap = await getDoc(
+   doc(db,"couples",cid)
+  );
+
+  if(
+   !snap.exists() ||
+   !Array.isArray(snap.data().members) ||
+   !snap.data().members.includes(user.uid)
+  ){
+
+   return status(
+    "Couple document missing या UID members में नहीं है। Firebase Console में couples/" +
+    cid +
+    " document के members Array में दोनों UIDs जोड़ो।"
+   );
+
+  }
+
+  clean();
+
+  $("coupleStatus").textContent =
+   "Connected: " + cid;
+
+  feed("notes","notes");
+  feed("memories","memories");
+  feed("pings","pings");
+
+  const anniversary = await getDoc(
+   doc(db,"couples",cid,"settings","anniversary")
+  );
+
+  if(anniversary.exists()){
+
+   const data = anniversary.data();
+
+   $("annTitle").value = data.title || "";
+   $("annDate").value = data.date || "";
+   $("annNote").value = data.note || "";
+
+   showCountdown(data.date);
+
+  }
+
+  status("Couple connected successfully 💗");
+
+ }catch(error){
+
+  status("Connect error: " + error.message);
+
+ }
+
+});
+
+// ADD DATA
+
+async function addData(sub,text){
+
+ if(!cid){
+  return status("पहले Couple Connect करो।");
+ }
+
+ if(!text.trim()){
+  return status("कुछ लिखो पहले।");
+ }
+
+ try{
+
+  await addDoc(
+   collection(db,"couples",cid,sub),
+   {
+    text:text.trim(),
+    createdAt:serverTimestamp(),
+    uid:auth.currentUser.uid
+   }
+  );
+
+  status("Saved successfully 💗");
+
+ }catch(error){
+
+  status("Save error: " + error.message);
+
+ }
+
+}
+
+// LOVE NOTE
+
+$("addNote").addEventListener("click", async () => {
+
+ await addData("notes",$("noteText").value);
+
+ $("noteText").value = "";
+
+});
+
+// MEMORY
+
+$("addMemory").addEventListener("click", async () => {
+
+ await addData("memories",$("memoryText").value);
+
+ $("memoryText").value = "";
+
+});
+
+// MISS YOU
+
+$("ping").addEventListener("click", async () => {
+
+ await addData("pings","Miss you 💗");
+
+});
+
+// ANNIVERSARY COUNTDOWN
+
+function showCountdown(date){
+
+ if(!date) return;
+
+ const today = new Date();
+ const parts = date.split("-").map(Number);
+
+ if(parts.length !== 3) return;
+
+ let next = new Date(
+  today.getFullYear(),
+  parts[1]-1,
+  parts[2]
+ );
+
+ if(next < new Date(today.getFullYear(),today.getMonth(),today.getDate())){
+  next.setFullYear(today.getFullYear()+1);
+ }
+
+ const days = Math.ceil(
+  (next - new Date(today.getFullYear(),today.getMonth(),today.getDate()))
+  / 86400000
+ );
+
+ $("countdown").textContent =
+  days === 0
+   ? "आज हमारा Anniversary है! 💗"
+   : days + " days until our anniversary 💕";
+
+}
+
+// SAVE ANNIVERSARY
+
+$("saveAnn").addEventListener("click", async () => {
+
+ if(!cid){
+  return status("पहले Couple Connect करो।");
+ }
+
+ try{
+
+  const data = {
+   title:$("annTitle").value,
+   date:$("annDate").value,
+   note:$("annNote").value
+  };
+
+  await setDoc(
+   doc(db,"couples",cid,"settings","anniversary"),
+   data,
+   {merge:true}
+  );
+
+  showCountdown(data.date);
+
+  status("Anniversary saved 💗");
+
+ }catch(error){
+
+  status("Anniversary error: " + error.message);
+
+ }
+
+});
+
+</script>
+</body>
+</html>
