@@ -1,109 +1,139 @@
 
-<!doctype html>
-<html lang="hi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amsss 💗</title>
+<meta name="theme-color" content="#080a16">
+<title>AMSSS — Together Beyond Time</title>
 <style>
+:root{--bg:#080a16;--panel:#111629;--line:#27304b;--cyan:#69e5ff;--purple:#a58bff;--pink:#ff78c5;--muted:#929bb8;--white:#f4f5ff}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial;background:linear-gradient(145deg,#fff0f6,#f4eaff);color:#57364b;min-height:100vh}
-main{max-width:760px;margin:auto;padding:22px}
-.hero{text-align:center;padding:22px 10px}
-.hero h1{font-size:42px;margin:4px;color:#e35c91}
-.card{background:#ffffffd9;border:1px solid #ffd2e2;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 28px #b85c8520}
-input,textarea,button{font:inherit;border-radius:12px;padding:12px;border:1px solid #efc3d5;width:100%;margin:6px 0}
-button{background:#e96d9c;color:white;font-weight:700;border:0;cursor:pointer}
-button.alt{background:#9d7bc5}
-button:disabled{opacity:.5}
-small,.muted{color:#896b7d}
-.hidden{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
-#status{padding:10px;border-radius:12px;background:#fff4f8;white-space:pre-wrap}
-.item{padding:10px;border-radius:12px;background:#fff5f8;margin:8px 0;overflow-wrap:anywhere}
-.voiceOrb{width:105px;height:105px;border-radius:50%;background:linear-gradient(145deg,#f49ac0,#a78bdb);display:grid;place-items:center;font-size:43px;margin:20px auto;box-shadow:0 0 35px #e88dbb66}
-.voiceOrb.active{animation:pulse 1.5s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 18px #e88dbb22,0 0 45px #e88dbb99}}
-#voiceStatus,#transcript{background:#fff5f8;border-radius:12px;padding:12px;margin-top:10px;min-height:40px;white-space:pre-wrap}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#25204b 0%,transparent 48%),radial-gradient(ellipse at 90% 40%,#111c38 0%,transparent 40%),var(--bg);color:var(--white);font-family:Inter,system-ui,Arial;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+main{max-width:900px;margin:auto;padding:20px 17px 60px;position:relative}
+.hero{text-align:center;padding:35px 10px 23px}
+.brand{font-size:12px;letter-spacing:7px;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(43px,10vw,70px);letter-spacing:8px;margin:12px 0 3px;background:linear-gradient(90deg,#fff,var(--cyan),var(--purple),var(--pink));background-clip:text;color:transparent}
+.hero p{color:var(--muted);letter-spacing:2px;font-size:12px}
+.card{background:linear-gradient(145deg,#171c31dc,#101426e8);border:1px solid #ffffff13;border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 15px 45px #0005,inset 0 1px #ffffff09;backdrop-filter:blur(18px)}
+h2,h3{letter-spacing:.5px}
+h2{font-size:22px}h3{font-size:16px}
+.muted,small{color:var(--muted)}
+input,textarea{width:100%;padding:14px;margin:7px 0;background:#090e1e;border:1px solid #303b59;border-radius:12px;color:white;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #69e5ff15}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;padding:14px;border:1px solid #ffffff16;border-radius:12px;background:linear-gradient(100deg,#6252bd,#3988b7);color:white;font-weight:750;letter-spacing:.5px;cursor:pointer;margin:6px 0;transition:.2s}
+button:active{transform:scale(.98)}
+button:hover{filter:brightness(1.15)}
+button.alt{background:#1b2440;border:1px solid #465579;color:#dce7ff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden{display:none!important}
+.label{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#485474,transparent);margin:22px 0}
+.status{padding:13px;border:1px solid #293654;background:#0c1224;border-radius:12px;color:#b5c9ed;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.item{padding:13px;margin:9px 0;border-radius:13px;background:#0b1122;border:1px solid #27314a;overflow-wrap:anywhere}
+.voiceCard{text-align:center;overflow:hidden;position:relative}
+.voiceOrb{width:150px;height:150px;margin:25px auto;border-radius:50%;display:grid;place-items:center;font-size:43px;background:radial-gradient(circle at 35% 30%,#c8f8ff,#687bff 35%,#7d46d0 70%,#17102c);box-shadow:0 0 30px #6d91ff77,0 0 90px #8457df33;position:relative;transition:.3s}
+.voiceOrb:before,.voiceOrb:after{content:"";position:absolute;inset:-12px;border:1px solid #76cfff55;border-radius:50%;animation:rotate 9s linear infinite}
+.voiceOrb:after{inset:-23px;border-color:#b68cff44;animation-direction:reverse;animation-duration:13s}
+.voiceOrb.active{animation:pulse 1.7s ease-in-out infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 55px #70cfffbb,0 0 110px #ad7aff77;transform:scale(1.045)}}
+#voiceStatus,#transcript{background:#090e1d;border:1px solid #293654;border-radius:12px;padding:13px;margin-top:10px;min-height:43px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#c7d5f2}
+#transcript{max-height:220px;overflow:auto;line-height:1.7}
+.sectionTitle{display:flex;align-items:center;gap:10px}
+.sectionTitle span{color:var(--cyan)}
+footer{text-align:center;padding:25px;color:#69738f;font-size:11px;letter-spacing:2px}
+@media(max-width:520px){main{padding:12px}.card{padding:16px}.grid{grid-template-columns:1fr}.hero{padding-top:25px}.voiceOrb{width:125px;height:125px}}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
-<div style="font-size:42px">🐰 ☁️ 🧸</div>
-<h1>Amsss</h1>
-<p>दो दिलों की छोटी-सी प्यारी दुनिया 💗</p>
+<div class="brand">A DIGITAL UNIVERSE FOR TWO</div>
+<h1>AMSSS</h1>
+<p>TOGETHER BEYOND TIME ✦</p>
 </header>
 
 <section class="card" id="auth">
-<h2>Welcome 💕</h2>
-<input id="email" type="email" placeholder="Email">
+<div class="label">ACCESS PORTAL / 001</div>
+<h2>Welcome to your universe.</h2>
+<p class="muted">Sign in to enter your private space.</p>
+<input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
 <div class="grid">
-<button id="signup">Create account</button>
-<button class="alt" id="login">Login</button>
+<button id="signup">CREATE ACCOUNT</button>
+<button class="alt" id="login">SIGN IN</button>
 </div>
 </section>
 
-<section class="card hidden" id="app">
-<h2>Hi, <span id="hello">there</span>! 🌷</h2>
-<input id="name" placeholder="Your name">
-<button id="saveName">Save name</button>
+<section id="app" class="hidden">
+<section class="card">
+<div class="label">PERSONAL PROFILE</div>
+<h2>Welcome, <span id="hello">Explorer</span></h2>
+<input id="name" placeholder="Your display name">
+<button id="saveName">SAVE PROFILE</button>
+</section>
 
-<hr style="border:0;border-top:1px solid #f4d5e1">
-
-<!-- AI VOICE -->
-<div class="card">
-<h3>🎙️ Amsss AI Voice</h3>
-<p class="muted">Hindi aur Hinglish mein natural voice conversation.</p>
-<div class="voiceOrb" id="voiceOrb">🎧</div>
-<button id="startVoice">Start Voice Conversation</button>
-<button id="stopVoice" class="alt" disabled>End Conversation</button>
-<div id="voiceStatus">Voice assistant ready.</div>
-<div id="transcript">Conversation yahan dikhegi.</div>
+<section class="card voiceCard">
+<div class="label">AMSSS INTELLIGENCE / LIVE AUDIO</div>
+<h2>Talk to your AI companion.</h2>
+<p class="muted">A natural voice experience. Just speak.</p>
+<div class="voiceOrb" id="voiceOrb">✦</div>
+<div class="label" id="voiceMode">SYSTEM READY</div>
+<button id="startVoice">◉ &nbsp; START VOICE SESSION</button>
+<button id="stopVoice" class="alt" disabled>END SESSION</button>
+<div id="voiceStatus">Voice system is ready.</div>
+<div id="transcript">Your conversation will appear here.</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
-</div>
-
-<h3>Connect your couple 💞</h3>
-<input id="coupleId" placeholder="Couple ID (same on both phones)">
-<button id="connect">Connect</button>
-<p class="muted" id="coupleStatus">Not connected</p>
-
-<div class="card">
-<h3>Our anniversary 🎂</h3>
-<input id="annTitle" placeholder="Title (e.g. Our Day)">
-<input id="annDate" type="date">
-<textarea id="annNote" placeholder="A little note..."></textarea>
-<button id="saveAnn">Save anniversary</button>
-<p id="countdown"></p>
-</div>
-
-<div class="card">
-<h3>Love note 💌</h3>
-<textarea id="noteText" placeholder="Write a sweet note..."></textarea>
-<button id="addNote">Send note</button>
-<div id="notes"></div>
-</div>
-
-<div class="card">
-<h3>Memories 📖</h3>
-<textarea id="memoryText" placeholder="Write a memory..."></textarea>
-<button id="addMemory">Save memory</button>
-<div id="memories"></div>
-</div>
-
-<div class="card">
-<h3>Miss you ping 🐻</h3>
-<button class="alt" id="ping">Send a Miss You 💗</button>
-<div id="pings"></div>
-</div>
-
-<button id="logout">Logout</button>
 </section>
 
-<p id="status">Firebase connection will start when hosted on HTTPS.</p>
-<footer class="hero"><small>Made with care · Amsss 💗</small></footer>
+<section class="card">
+<div class="sectionTitle"><span>◈</span><h3>COUPLE CONNECTION</h3></div>
+<p class="muted">Connect both accounts to your private universe.</p>
+<input id="coupleId" placeholder="Enter your Couple ID">
+<button id="connect">ESTABLISH CONNECTION</button>
+<p class="muted" id="coupleStatus">STATUS: NOT CONNECTED</p>
+</section>
+
+<section class="card">
+<div class="sectionTitle"><span>✧</span><h3>ANNIVERSARY CORE</h3></div>
+<p class="muted">Keep your special date close.</p>
+<input id="annTitle" placeholder="Event title">
+<input id="annDate" type="date">
+<textarea id="annNote" placeholder="Your special message..."></textarea>
+<button id="saveAnn">SAVE ANNIVERSARY</button>
+<p id="countdown" class="muted"></p>
+</section>
+
+<section class="card">
+<div class="sectionTitle"><span>♡</span><h3>LOVE NOTES</h3></div>
+<textarea id="noteText" placeholder="Write something special..."></textarea>
+<button id="addNote">SEND NOTE</button>
+<div id="notes"></div>
+</section>
+
+<section class="card">
+<div class="sectionTitle"><span>◷</span><h3>MEMORY ARCHIVE</h3></div>
+<textarea id="memoryText" placeholder="Capture a moment forever..."></textarea>
+<button id="addMemory">SAVE MEMORY</button>
+<div id="memories"></div>
+</section>
+
+<section class="card">
+<div class="sectionTitle"><span>♡</span><h3>FEELING SIGNAL</h3></div>
+<p class="muted">Send a little signal to your person.</p>
+<button class="alt" id="ping">SEND MISS YOU SIGNAL ✦</button>
+<div id="pings"></div>
+</section>
+
+<button class="alt" id="logout">SIGN OUT</button>
+</section>
+
+<div id="status" class="status">SYSTEM: Waiting for authentication.</div>
+<footer>AMSSS SYSTEMS · BUILT FOR TWO</footer>
 </main>
 
 <script type="module">
@@ -127,7 +157,6 @@ appId:"1:1085264337215:web:ded15c488759ec4c389b8a"
 };
 
 const WORKER_URL="https://amsss-voice.darkworldff6.workers.dev/token";
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
@@ -135,8 +164,9 @@ const $=id=>document.getElementById(id);
 
 let cid="",unsubs=[];
 let peer=null,localStream=null,dataChannel=null;
+let voiceStarting=false;
 
-function status(s){$("status").textContent=s}
+function status(s){$("status").textContent="SYSTEM: "+s}
 function voiceStatus(s){$("voiceStatus").textContent=s}
 function clean(){unsubs.forEach(f=>f());unsubs=[]}
 
@@ -150,7 +180,7 @@ status("Account created.");
 $("login").onclick=async()=>{
 try{
 await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-status("Logged in.");
+status("Authentication successful.");
 }catch(e){status(e.message)}
 };
 
@@ -167,7 +197,7 @@ if(!u){await stopVoice();return}
 try{
 let s=await getDoc(doc(db,"users",u.uid));
 $("name").value=s.exists()?s.data().name||"":"";
-$("hello").textContent=$("name").value||"there";
+$("hello").textContent=$("name").value||"Explorer";
 status("Signed in as "+u.email);
 }catch(e){status(e.message)}
 });
@@ -177,8 +207,8 @@ let u=auth.currentUser;
 if(!u)return;
 try{
 await setDoc(doc(db,"users",u.uid),{name:$("name").value.trim()},{merge:true});
-$("hello").textContent=$("name").value.trim()||"there";
-status("Name saved.");
+$("hello").textContent=$("name").value.trim()||"Explorer";
+status("Profile saved.");
 }catch(e){status(e.message)}
 };
 
@@ -190,7 +220,7 @@ s.docs.sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds
 .forEach(d=>{
 let x=document.createElement("div");
 x.className="item";
-x.textContent=d.data().text||d.data().message||"💗";
+x.textContent=d.data().text||d.data().message||"";
 $(target).append(x);
 });
 },e=>status(e.message)));
@@ -199,14 +229,14 @@ $(target).append(x);
 $("connect").onclick=async()=>{
 let u=auth.currentUser;
 cid=$("coupleId").value.trim();
-if(!u||!cid)return status("Login and enter Couple ID.");
+if(!u||!cid)return status("Sign in and enter your Couple ID.");
 try{
 let s=await getDoc(doc(db,"couples",cid));
 if(!s.exists()||!Array.isArray(s.data().members)||!s.data().members.includes(u.uid))
-return status("Couple document missing or this account UID is not in members. Firebase Console में couples/"+cid+" document बनाकर दोनों UIDs members array में जोड़ें.");
+return status("Couple document missing or account UID not in members. Create couples/"+cid+" in Firebase Console and add both UIDs to the members array.");
 
 clean();
-$("coupleStatus").textContent="Connected: "+cid;
+$("coupleStatus").textContent="STATUS: CONNECTED · "+cid;
 feed("notes","notes");
 feed("memories","memories");
 feed("pings","pings");
@@ -219,12 +249,12 @@ $("annDate").value=d.date||"";
 $("annNote").value=d.note||"";
 showCountdown(d.date);
 }
-status("Couple connected.");
+status("Couple connection established.");
 }catch(e){status(e.message)}
 };
 
 async function add(sub,textValue){
-if(!cid)return status("पहले Connect करो.");
+if(!cid)return status("Connect your couple first.");
 if(!textValue.trim())return;
 try{
 await addDoc(collection(db,"couples",cid,sub),{
@@ -232,20 +262,20 @@ text:textValue.trim(),
 createdAt:serverTimestamp(),
 uid:auth.currentUser.uid
 });
-status("Saved 💗");
+status("Data synchronized.");
 }catch(e){status(e.message)}
 }
 
 $("addNote").onclick=()=>add("notes",$("noteText").value).then(()=>$("noteText").value="");
 $("addMemory").onclick=()=>add("memories",$("memoryText").value).then(()=>$("memoryText").value="");
-$("ping").onclick=()=>add("pings","Miss you 💗");
+$("ping").onclick=()=>add("pings","Miss you signal ✦");
 
 function showCountdown(date){
-if(date)$("countdown").textContent="Next anniversary: "+date;
+if(date)$("countdown").textContent="SPECIAL DATE: "+date;
 }
 
 $("saveAnn").onclick=async()=>{
-if(!cid)return status("पहले Connect करो.");
+if(!cid)return status("Connect your couple first.");
 try{
 let d={title:$("annTitle").value,date:$("annDate").value,note:$("annNote").value};
 await setDoc(doc(db,"couples",cid,"settings","anniversary"),d,{merge:true});
@@ -254,7 +284,7 @@ status("Anniversary saved.");
 }catch(e){status(e.message)}
 };
 
-// AI VOICE
+// VOICE SYSTEM
 function waitForICE(pc){
 return new Promise(resolve=>{
 if(pc.iceGatheringState==="complete")return resolve();
@@ -270,13 +300,27 @@ pc.addEventListener("icegatheringstatechange",check);
 });
 }
 
+function appendTranscript(label,value){
+const box=$("transcript");
+box.textContent+=(box.textContent.trim()?"\n":"")+label+": "+value;
+box.scrollTop=box.scrollHeight;
+}
+
 async function startVoice(){
+if(voiceStarting||peer)return;
 if(!auth.currentUser){
-voiceStatus("Pehle login karo.");
+voiceStatus("Please sign in first.");
 return;
 }
+if(!navigator.mediaDevices?.getUserMedia){
+voiceStatus("Microphone requires HTTPS and a supported browser.");
+return;
+}
+voiceStarting=true;
 $("startVoice").disabled=true;
-voiceStatus("Microphone permission maang rahe hain...");
+$("voiceMode").textContent="INITIALIZING AUDIO";
+$("transcript").textContent="";
+voiceStatus("Requesting microphone access...");
 
 try{
 localStream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -289,11 +333,11 @@ $("remoteAudio").play().catch(()=>{});
 };
 
 localStream.getTracks().forEach(track=>peer.addTrack(track,localStream));
-
 dataChannel=peer.createDataChannel("oai-events");
 
 dataChannel.onopen=()=>{
-voiceStatus("Connected! Ab Hindi mein baat karo. 🎙️");
+voiceStatus("Connected. Start speaking naturally.");
+$("voiceMode").textContent="LIVE SESSION";
 $("voiceOrb").classList.add("active");
 $("stopVoice").disabled=false;
 };
@@ -301,25 +345,22 @@ $("stopVoice").disabled=false;
 dataChannel.onmessage=event=>{
 try{
 const msg=JSON.parse(event.data);
-
 if(msg.type==="input_audio_transcription.completed"){
-$("transcript").textContent+="\nYou: "+(msg.transcript||"");
-}
-if(msg.type==="response.output_audio_transcript.delta"){
-$("transcript").textContent+=""+(msg.delta||"");
+appendTranscript("YOU",msg.transcript||"");
 }
 if(msg.type==="response.output_audio_transcript.done"){
-$("transcript").textContent+="\n";
+appendTranscript("AMSSS AI",msg.transcript||"");
 }
 if(msg.type==="error"){
-voiceStatus(msg.error?.message||"Voice error");
+voiceStatus(msg.error?.message||"Voice service error.");
 }
 }catch(e){}
 };
 
 peer.onconnectionstatechange=()=>{
-if(peer && ["failed","disconnected"].includes(peer.connectionState)){
-voiceStatus("Connection lost. Dobara start karo.");
+if(!peer)return;
+if(peer.connectionState==="failed"){
+voiceStatus("Connection failed. Please restart.");
 stopVoice();
 }
 };
@@ -328,8 +369,9 @@ const offer=await peer.createOffer();
 await peer.setLocalDescription(offer);
 await waitForICE(peer);
 
-const firebaseToken=await auth.currentUser.getIdToken();
+if(!auth.currentUser)throw new Error("Authentication expired.");
 
+const firebaseToken=await auth.currentUser.getIdToken();
 const tokenResponse=await fetch(WORKER_URL,{
 method:"POST",
 headers:{
@@ -338,12 +380,12 @@ headers:{
 }
 });
 
-const tokenData=await tokenResponse.json();
+let tokenData;
+try{tokenData=await tokenResponse.json()}
+catch(e){throw new Error("Invalid response from voice server.")}
 
-if(!tokenResponse.ok){
-throw new Error(tokenData.error||"Worker token error");
-}
-if(!tokenData.token)throw new Error("Client token missing.");
+if(!tokenResponse.ok)throw new Error(tokenData.error||"Voice server error.");
+if(!tokenData.token)throw new Error("Temporary voice token missing.");
 
 const sdpResponse=await fetch("https://api.openai.com/v1/realtime/calls",{
 method:"POST",
@@ -355,16 +397,18 @@ body:peer.localDescription.sdp
 });
 
 if(!sdpResponse.ok){
-throw new Error("Realtime connection failed: "+await sdpResponse.text());
+throw new Error("Realtime connection failed: "+(await sdpResponse.text()).slice(0,250));
 }
 
 const answer=await sdpResponse.text();
 await peer.setRemoteDescription({type:"answer",sdp:answer});
-
-voiceStatus("Connecting voice assistant...");
+voiceStatus("Connecting to AMSSS AI...");
+$("voiceMode").textContent="CONNECTING";
 }catch(e){
 voiceStatus("Error: "+e.message);
 await stopVoice();
+}finally{
+voiceStarting=false;
 }
 }
 
@@ -380,9 +424,10 @@ $("remoteAudio").srcObject=null;
 $("voiceOrb").classList.remove("active");
 $("stopVoice").disabled=true;
 $("startVoice").disabled=false;
-voiceStatus("Voice assistant stopped.");
+$("voiceMode").textContent="SYSTEM READY";
+voiceStatus("Voice session ended.");
 }catch(e){
-voiceStatus("Stopped.");
+voiceStatus("Session stopped.");
 }
 }
 
