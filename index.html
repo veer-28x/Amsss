@@ -8,15 +8,14 @@
 <title>AMSSS | Our Little Universe</title>
 <style>
 :root{
---bg:#100e20;--panel:#211b38;--panel2:#2a2145;
---pink:#ff9bc9;--purple:#b6a0ff;--blue:#8bdfff;
---white:#fff6ff;--muted:#c1b5d5;--line:#ffffff20;
+--bg:#100e20;--panel:#211b38;--pink:#ff9bc9;
+--purple:#b6a0ff;--blue:#8bdfff;--white:#fff6ff;
+--muted:#c1b5d5;--line:#ffffff20;
 }
 *{box-sizing:border-box}
 body{
 margin:0;color:var(--white);font-family:system-ui,Arial;
-background:
-radial-gradient(ellipse at 10% 5%,#56315d 0,transparent 35%),
+background:radial-gradient(ellipse at 10% 5%,#56315d 0,transparent 35%),
 radial-gradient(ellipse at 90% 35%,#273b68 0,transparent 40%),
 linear-gradient(150deg,#100e20,#19142d 60%,#10182c);
 min-height:100vh;
@@ -30,18 +29,24 @@ main{max-width:850px;margin:auto;padding:15px;position:relative}
 .hidden{display:none!important}
 header{text-align:center;padding:25px 5px 15px}
 .logo{font-size:11px;letter-spacing:5px;color:var(--pink);font-weight:900}
-.logoTitle{font-size:49px;letter-spacing:5px;margin:8px 0;background:linear-gradient(90deg,#ffb4d8,#c5a7ff,#8bdfff);background-clip:text;color:transparent}
+.logoTitle{
+font-size:49px;letter-spacing:5px;margin:8px 0;
+background:linear-gradient(90deg,#ffb4d8,#c5a7ff,#8bdfff);
+background-clip:text;color:transparent
+}
 .tagline{font-size:12px;color:var(--muted);letter-spacing:2px}
 .world{
-position:relative;overflow:hidden;text-align:center;
-padding:28px 18px;border-radius:26px;
-background:linear-gradient(145deg,#543b695e,#26375d88);
-border:1px solid #ffffff28;
-box-shadow:0 18px 50px #0003;
+position:relative;overflow:hidden;text-align:center;padding:28px 18px;
+border-radius:26px;background:linear-gradient(145deg,#543b695e,#26375d88);
+border:1px solid #ffffff28;box-shadow:0 18px 50px #0003;
 }
-.world:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:#ffb2df19;filter:blur(30px);top:-90px;right:-40px}
+.world:after{
+content:"";position:absolute;width:200px;height:200px;border-radius:50%;
+background:#ffb2df19;filter:blur(30px);top:-90px;right:-40px
+}
 .characters{font-size:43px;letter-spacing:8px;position:relative;z-index:1}
-.world h2{font-size:25px;margin:12px 0 5px;position:relative;z-index:1}
+.world h2,.world p{position:relative;z-index:1}
+.world h2{font-size:25px;margin:12px 0 5px}
 .world p{font-size:13px;color:#e3d8f4;margin:5px}
 .card{
 background:linear-gradient(145deg,#29213fe8,#1c1a35ed);
@@ -53,26 +58,24 @@ h3{font-size:15px;letter-spacing:.5px}
 .muted{color:var(--muted);font-size:13px}
 .label{font-size:10px;color:var(--pink);font-weight:850;letter-spacing:2px}
 input,textarea{
-width:100%;padding:13px;margin:7px 0;
-border:1px solid #ffffff27;border-radius:12px;
-background:#100f22;color:white;font:inherit;outline:none;
+width:100%;padding:13px;margin:7px 0;border:1px solid #ffffff27;
+border-radius:12px;background:#100f22;color:white;font:inherit;outline:none
 }
 input:focus,textarea:focus{border-color:var(--pink)}
 textarea{min-height:85px;resize:vertical}
 button{
 width:100%;padding:13px;border:0;border-radius:13px;
 background:linear-gradient(100deg,#c66ca9,#8876d9);
-color:white;font-weight:800;cursor:pointer;margin:5px 0;
+color:white;font-weight:800;cursor:pointer;margin:5px 0
 }
 button.alt{background:#332b50;border:1px solid #ffffff22}
 button:disabled{opacity:.45}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .nav{
-display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
-position:sticky;top:5px;z-index:5;
-padding:8px;margin:12px 0;
+display:grid;grid-template-columns:repeat(6,1fr);gap:6px;
+position:sticky;top:5px;z-index:5;padding:8px;margin:12px 0;
 border:1px solid #ffffff20;border-radius:17px;
-background:#17142beF;backdrop-filter:blur(18px);
+background:#17142bef;backdrop-filter:blur(18px)
 }
 .nav button{font-size:10px;padding:11px 2px;margin:0;background:#2b2445}
 .nav button.active{background:linear-gradient(120deg,#c66ca9,#8876d9)}
@@ -81,15 +84,14 @@ background:#17142beF;backdrop-filter:blur(18px);
 .profileRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .profile{
 padding:15px;text-align:center;border-radius:16px;
-background:#ffffff0b;border:1px solid #ffffff17;
+background:#ffffff0b;border:1px solid #ffffff17
 }
 .avatar{font-size:32px;margin-bottom:8px}
 .profileName{font-size:13px;font-weight:750;overflow-wrap:anywhere}
 .statusDot{color:#8df0c1;font-size:11px}
 .feature{
-display:flex;align-items:center;gap:13px;
-padding:15px;margin:9px 0;border-radius:15px;
-background:#ffffff09;border:1px solid #ffffff13;
+display:flex;align-items:center;gap:13px;padding:15px;margin:9px 0;
+border-radius:15px;background:#ffffff09;border:1px solid #ffffff13
 }
 .featureIcon{font-size:27px}
 .feature div{flex:1}
@@ -101,25 +103,49 @@ background:#ffffff09;border:1px solid #ffffff13;
 width:130px;height:130px;border-radius:50%;margin:25px auto;
 display:grid;place-items:center;font-size:42px;
 background:radial-gradient(circle at 35% 30%,#fff,#b8a3ff 38%,#9c5abf 75%);
-box-shadow:0 0 40px #c09aff70;
-position:relative;
+box-shadow:0 0 40px #c09aff70;position:relative
 }
-.orb:after{content:"";position:absolute;inset:-14px;border:1px solid #e2b4ff70;border-radius:50%;animation:spin 12s linear infinite}
+.orb:after{
+content:"";position:absolute;inset:-14px;border:1px solid #e2b4ff70;
+border-radius:50%;animation:spin 12s linear infinite
+}
 .orb.active{animation:pulse 1.5s infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 65px #d7a5ffbb}}
 #voiceStatus,#transcript{
 padding:12px;background:#151329;border:1px solid #ffffff18;
 border-radius:12px;margin-top:9px;text-align:left;
-white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;
+white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px
 }
 #transcript{max-height:190px;overflow:auto}
-.item{padding:12px;margin:8px 0;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff13;overflow-wrap:anywhere}
-.statusBox{padding:12px;border-radius:12px;background:#16132a;color:#d9c9ef;font-size:12px;white-space:pre-wrap}
+.item{
+padding:12px;margin:8px 0;border-radius:13px;background:#ffffff0b;
+border:1px solid #ffffff13;overflow-wrap:anywhere
+}
+.statusBox{
+padding:12px;border-radius:12px;background:#16132a;
+color:#d9c9ef;font-size:12px;white-space:pre-wrap
+}
+.photoGrid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px
+}
+.photoCard{
+overflow:hidden;border:1px solid #ffffff20;border-radius:15px;
+background:#ffffff0b;padding:7px;min-width:0
+}
+.photoCard img{
+width:100%;height:180px;object-fit:cover;border-radius:10px;display:block
+}
+.photoCard button{font-size:11px;padding:9px}
+.photoEmpty{
+padding:25px 10px;text-align:center;color:var(--muted);
+background:#ffffff08;border-radius:14px;font-size:13px
+}
 footer{text-align:center;padding:25px;color:#9587aa;font-size:10px;letter-spacing:2px}
 @media(max-width:520px){
 main{padding:10px}.logoTitle{font-size:43px}
-.card{padding:15px}.nav button{font-size:9px}
+.card{padding:15px}.nav button{font-size:8px;padding:10px 0}
+.photoCard img{height:145px}
 }
 </style>
 </head>
@@ -156,6 +182,7 @@ main{padding:10px}.logoTitle{font-size:43px}
 <button data-page="ai">✧ AI</button>
 <button data-page="time">◷ TIME</button>
 <button data-page="memoriesPage">♡ MEMORIES</button>
+<button data-page="photosPage">▣ PHOTOS</button>
 <button data-page="signals">✉ SIGNALS</button>
 </nav>
 
@@ -199,6 +226,11 @@ main{padding:10px}.logoTitle{font-size:43px}
 <div class="featureIcon">📖</div>
 <div><strong>Memory Archive</strong><small>Save your favourite moments.</small></div>
 <button onclick="showPage('memoriesPage')">OPEN</button>
+</div>
+<div class="feature">
+<div class="featureIcon">📸</div>
+<div><strong>Shared Photos</strong><small>Keep your pictures together.</small></div>
+<button onclick="showPage('photosPage')">OPEN</button>
 </div>
 <div class="feature">
 <div class="featureIcon">💌</div>
@@ -254,6 +286,21 @@ main{padding:10px}.logoTitle{font-size:43px}
 </div>
 </section>
 
+<section class="page" id="photosPage">
+<div class="card">
+<div class="label">YOUR SHARED GALLERY</div>
+<h2>Our Photos 📸</h2>
+<p class="muted">Upload a picture to your connected couple space.</p>
+<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+<button id="uploadPhoto">UPLOAD PHOTO</button>
+<button class="alt" id="refreshPhotos">REFRESH GALLERY</button>
+<div id="photoStatus" class="statusBox">Connect your Couple ID to use the gallery.</div>
+<div id="photoGallery" class="photoGrid">
+<div class="photoEmpty">Your shared memories will appear here ♡</div>
+</div>
+</div>
+</section>
+
 <section class="page" id="signals">
 <div class="card">
 <div class="label">A LITTLE REMINDER</div>
@@ -290,17 +337,28 @@ storageBucket:"amsss-app.firebasestorage.app",
 messagingSenderId:"1085264337215",
 appId:"1:1085264337215:web:ded15c488759ec4c389b8a"
 };
-const WORKER_URL="https://amsss-voice.darkworldff6.workers.dev/token";
+
+const WORKER_BASE="https://amsss-voice.darkworldff6.workers.dev";
+const WORKER_URL=WORKER_BASE+"/token";
+const PHOTO_URL=WORKER_BASE+"/photos";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
-let cid="",unsubs=[],peer=null,localStream=null,dataChannel=null,voiceStarting=false;
+let cid="",unsubs=[],peer=null,localStream=null,dataChannel=null;
+let voiceStarting=false,photoTimer=null,photoBusy=false;
 
 function status(s){$("status").textContent="SYSTEM: "+s}
 function voiceStatus(s){$("voiceStatus").textContent=s}
-function clean(){unsubs.forEach(f=>f());unsubs=[]}
+function photoStatus(s){$("photoStatus").textContent=s}
+
+function clean(){
+unsubs.forEach(f=>f());
+unsubs=[];
+if(photoTimer){clearInterval(photoTimer);photoTimer=null}
+}
 
 window.showPage=function(id){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -308,28 +366,42 @@ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active")
 $(id).classList.add("active");
 const b=document.querySelector('[data-page="'+id+'"]');
 if(b)b.classList.add("active");
+if(id==="photosPage"&&cid)loadPhotos();
 window.scrollTo({top:0,behavior:"smooth"});
 };
+
 document.querySelectorAll(".nav button").forEach(b=>{
 b.onclick=()=>showPage(b.dataset.page);
 });
 
 $("signup").onclick=async()=>{
 try{
-await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+await createUserWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
 status("Account created.");
 }catch(e){status(e.message)}
 };
+
 $("login").onclick=async()=>{
 try{
-await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+await signInWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
 status("Login successful.");
 }catch(e){status(e.message)}
 };
-$("logout").onclick=async()=>{await stopVoice();await signOut(auth)};
+
+$("logout").onclick=async()=>{
+await stopVoice();
+clean();
+cid="";
+await signOut(auth);
+};
 
 onAuthStateChanged(auth,async u=>{
 clean();
+cid="";
 $("auth").classList.toggle("hidden",!!u);
 $("app").classList.toggle("hidden",!u);
 if(!u){await stopVoice();return}
@@ -338,12 +410,17 @@ let s=await getDoc(doc(db,"users",u.uid));
 $("name").value=s.exists()?s.data().name||"":"";
 $("hello").textContent=$("name").value||"Explorer";
 $("myProfile").textContent=$("name").value||"You";
+$("coupleStatus").textContent="Not connected yet.";
+$("partnerStatus").textContent="● WAITING";
+$("photoGallery").innerHTML='<div class="photoEmpty">Connect your Couple ID to view photos.</div>';
+photoStatus("Connect your Couple ID to use the gallery.");
 status("Signed in as "+u.email);
 }catch(e){status(e.message)}
 });
 
 $("saveName").onclick=async()=>{
-let u=auth.currentUser;if(!u)return;
+let u=auth.currentUser;
+if(!u)return;
 try{
 const n=$("name").value.trim();
 await setDoc(doc(db,"users",u.uid),{name:n},{merge:true});
@@ -357,8 +434,9 @@ function feed(sub,target){
 const q=collection(db,"couples",cid,sub);
 unsubs.push(onSnapshot(q,s=>{
 $(target).innerHTML="";
-s.docs.sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0))
-.forEach(d=>{
+s.docs.sort((a,b)=>
+(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)
+).forEach(d=>{
 const x=document.createElement("div");
 x.className="item";
 x.textContent=d.data().text||d.data().message||"♡";
@@ -369,19 +447,22 @@ $(target).append(x);
 
 $("connect").onclick=async()=>{
 const u=auth.currentUser;
-cid=$("coupleId").value.trim();
-if(!u||!cid)return status("Sign in and enter your Couple ID.");
+const entered=$("coupleId").value.trim();
+if(!u||!entered)return status("Sign in and enter your Couple ID.");
 try{
-const s=await getDoc(doc(db,"couples",cid));
-if(!s.exists()||!Array.isArray(s.data().members)||!s.data().members.includes(u.uid))
-return status("Couple document missing or account UID not in members. Check your Firebase couples document.");
-
+const s=await getDoc(doc(db,"couples",entered));
+if(!s.exists()||!Array.isArray(s.data().members)||
+!s.data().members.includes(u.uid)){
+return status("Couple document missing or account UID not in members.");
+}
 clean();
+cid=entered;
 $("coupleStatus").textContent="CONNECTED ♡ "+cid;
 $("partnerStatus").textContent="● COUPLE SPACE CONNECTED";
 feed("notes","notes");
 feed("memories","memories");
 feed("pings","pings");
+
 const a=await getDoc(doc(db,"couples",cid,"settings","anniversary"));
 if(a.exists()){
 const d=a.data();
@@ -390,6 +471,11 @@ $("annDate").value=d.date||"";
 $("annNote").value=d.note||"";
 showCountdown(d.date);
 }
+photoStatus("Couple connected. Loading shared photos...");
+await loadPhotos();
+photoTimer=setInterval(()=>{
+if(cid&&!document.hidden)loadPhotos();
+},15000);
 status("Your couple space is connected.");
 }catch(e){status(e.message)}
 };
@@ -404,28 +490,168 @@ text:value.trim(),createdAt:serverTimestamp(),uid:auth.currentUser.uid
 status("Saved to your shared space.");
 }catch(e){status(e.message)}
 }
-$("addNote").onclick=()=>add("notes",$("noteText").value).then(()=>$("noteText").value="");
-$("addMemory").onclick=()=>add("memories",$("memoryText").value).then(()=>$("memoryText").value="");
+
+$("addNote").onclick=()=>{
+add("notes",$("noteText").value).then(()=>$("noteText").value="");
+};
+$("addMemory").onclick=()=>{
+add("memories",$("memoryText").value).then(()=>$("memoryText").value="");
+};
 $("ping").onclick=()=>add("pings","Miss you signal 💗");
 
 function showCountdown(date){
 if(!date){$("countdown").textContent="Choose your special date.";return}
-const now=new Date();now.setHours(0,0,0,0);
+const now=new Date();
+now.setHours(0,0,0,0);
 const next=new Date(date+"T00:00:00");
 next.setFullYear(now.getFullYear());
 if(next<now)next.setFullYear(now.getFullYear()+1);
 const days=Math.ceil((next-now)/86400000);
 $("countdown").textContent="♡ "+days+" DAYS UNTIL YOUR NEXT ANNIVERSARY ♡";
 }
+
 $("saveAnn").onclick=async()=>{
 if(!cid)return status("Connect your couple space first.");
 try{
-const d={title:$("annTitle").value,date:$("annDate").value,note:$("annNote").value};
+const d={
+title:$("annTitle").value,
+date:$("annDate").value,
+note:$("annNote").value
+};
 await setDoc(doc(db,"couples",cid,"settings","anniversary"),d,{merge:true});
 showCountdown(d.date);
 status("Anniversary saved.");
 }catch(e){status(e.message)}
 };
+
+// PHOTO SYSTEM
+async function photoRequest(method,body){
+const u=auth.currentUser;
+if(!u)throw new Error("Please log in first.");
+if(!cid)throw new Error("Connect your Couple ID first.");
+
+const token=await u.getIdToken();
+const options={
+method,
+headers:{
+"Authorization":"Bearer "+token,
+"X-Couple-ID":cid
+}
+};
+if(body){
+options.headers["Content-Type"]="application/json";
+options.body=JSON.stringify(body);
+}
+const r=await fetch(PHOTO_URL,options);
+let data;
+try{data=await r.json()}catch(e){throw new Error("Invalid photo server response.")}
+if(!r.ok)throw new Error(data.error||"Photo request failed.");
+return data;
+}
+
+async function loadPhotos(){
+if(!cid||photoBusy)return;
+photoBusy=true;
+try{
+const u=auth.currentUser;
+if(!u)throw new Error("Please log in first.");
+const token=await u.getIdToken();
+const r=await fetch(
+PHOTO_URL+"?cid="+encodeURIComponent(cid),
+{headers:{"Authorization":"Bearer "+token}}
+);
+let data;
+try{data=await r.json()}catch(e){throw new Error("Invalid gallery response.")}
+if(!r.ok)throw new Error(data.error||"Could not load gallery.");
+
+const gallery=$("photoGallery");
+gallery.innerHTML="";
+const photos=Array.isArray(data.photos)?data.photos:[];
+
+if(!photos.length){
+gallery.innerHTML='<div class="photoEmpty">No photos yet. Add your first memory ♡</div>';
+photoStatus("Gallery is up to date.");
+return;
+}
+
+photos.forEach(photo=>{
+if(!photo.url||!photo.path)return;
+const card=document.createElement("div");
+card.className="photoCard";
+
+const img=document.createElement("img");
+img.src=photo.url;
+img.alt="Shared couple memory";
+img.loading="lazy";
+
+const del=document.createElement("button");
+del.className="alt";
+del.textContent="DELETE MY PHOTO";
+del.onclick=async()=>{
+if(!confirm("Delete this photo?"))return;
+del.disabled=true;
+try{
+await photoRequest("DELETE",{path:photo.path});
+photoStatus("Photo deleted.");
+await loadPhotos();
+}catch(e){
+photoStatus("Delete error: "+e.message);
+del.disabled=false;
+}
+};
+
+card.append(img,del);
+gallery.append(card);
+});
+photoStatus(photos.length+" shared photo(s) loaded.");
+}catch(e){
+photoStatus("Gallery error: "+e.message);
+}finally{
+photoBusy=false;
+}
+}
+
+$("uploadPhoto").onclick=async()=>{
+const file=$("photoFile").files[0];
+if(!cid)return photoStatus("Connect your Couple ID first.");
+if(!file)return photoStatus("Choose a photo first.");
+
+const allowed=["image/jpeg","image/png","image/webp"];
+if(!allowed.includes(file.type)){
+return photoStatus("Only JPG, PNG and WEBP are supported.");
+}
+if(file.size>5*1024*1024){
+return photoStatus("Photo must be 5 MB or smaller.");
+}
+
+const button=$("uploadPhoto");
+button.disabled=true;
+photoStatus("Uploading your photo...");
+try{
+const token=await auth.currentUser.getIdToken();
+const r=await fetch(PHOTO_URL,{
+method:"POST",
+headers:{
+"Authorization":"Bearer "+token,
+"X-Couple-ID":cid,
+"Content-Type":file.type
+},
+body:file
+});
+let data;
+try{data=await r.json()}catch(e){throw new Error("Invalid upload response.")}
+if(!r.ok)throw new Error(data.error||"Upload failed.");
+$("photoFile").value="";
+photoStatus("Photo uploaded successfully ♡");
+await loadPhotos();
+}catch(e){
+photoStatus("Upload error: "+e.message);
+}finally{
+button.disabled=false;
+}
+};
+
+$("refreshPhotos").onclick=loadPhotos;
 
 // AI VOICE
 function waitForICE(pc){
@@ -437,19 +663,24 @@ if(pc.iceGatheringState==="complete"){
 clearTimeout(timeout);
 pc.removeEventListener("icegatheringstatechange",check);
 resolve();
-}}
+}
+}
 pc.addEventListener("icegatheringstatechange",check);
 });
 }
+
 function appendTranscript(label,value){
 const box=$("transcript");
 box.textContent+=(box.textContent.trim()?"\n":"")+label+": "+value;
 box.scrollTop=box.scrollHeight;
 }
+
 async function startVoice(){
 if(voiceStarting||peer)return;
 if(!auth.currentUser){voiceStatus("Please sign in first.");return}
-if(!navigator.mediaDevices?.getUserMedia){voiceStatus("Microphone requires HTTPS.");return}
+if(!navigator.mediaDevices?.getUserMedia){
+voiceStatus("Microphone requires HTTPS.");return;
+}
 voiceStarting=true;
 $("startVoice").disabled=true;
 $("voiceMode").textContent="CONNECTING";
@@ -464,11 +695,13 @@ $("remoteAudio").play().catch(()=>{});
 };
 localStream.getTracks().forEach(t=>peer.addTrack(t,localStream));
 dataChannel=peer.createDataChannel("oai-events");
+
 dataChannel.onopen=()=>{
 dataChannel.send(JSON.stringify({
 type:"session.update",
 session:{
-instructions:"You are the AMSSS AI companion. Speak naturally in conversational Hinglish, mixing Hindi and English. Use Roman Hindi, never Devanagari. Sound warm, friendly and expressive. Keep responses natural and conversational. Understand Hindi and English. If the user speaks Hindi, respond in Hinglish. Never pretend to be human."
+instructions:
+"You are the AMSSS AI companion. Speak naturally in conversational Hinglish, mixing Hindi and English. Use Roman Hindi, never Devanagari. Sound warm, friendly and expressive. Keep responses natural and conversational. Understand Hindi and English. If the user speaks Hindi, respond in Hinglish. Never pretend to be human."
 }
 }));
 voiceStatus("Connected. Start speaking naturally.");
@@ -476,50 +709,76 @@ $("voiceMode").textContent="LIVE CONVERSATION";
 $("voiceOrb").classList.add("active");
 $("stopVoice").disabled=false;
 };
+
 dataChannel.onmessage=e=>{
 try{
 const m=JSON.parse(e.data);
-if(m.type==="input_audio_transcription.completed")appendTranscript("YOU",m.transcript||"");
-if(m.type==="response.output_audio_transcript.done")appendTranscript("AI",m.transcript||"");
-if(m.type==="error")voiceStatus(m.error?.message||"Voice service error.");
+if(m.type==="input_audio_transcription.completed")
+appendTranscript("YOU",m.transcript||"");
+if(m.type==="response.output_audio_transcript.done")
+appendTranscript("AI",m.transcript||"");
+if(m.type==="error")
+voiceStatus(m.error?.message||"Voice service error.");
 }catch(err){}
 };
+
 peer.onconnectionstatechange=()=>{
 if(peer&&peer.connectionState==="failed"){
 voiceStatus("Connection failed. Please restart.");
 stopVoice();
 }
 };
+
 const offer=await peer.createOffer();
 await peer.setLocalDescription(offer);
 await waitForICE(peer);
 if(!auth.currentUser)throw new Error("Authentication expired.");
+
 const firebaseToken=await auth.currentUser.getIdToken();
 const response=await fetch(WORKER_URL,{
 method:"POST",
-headers:{"Content-Type":"application/json","Authorization":"Bearer "+firebaseToken}
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+firebaseToken
+}
 });
 let data;
-try{data=await response.json()}catch(e){throw new Error("Invalid voice server response.")}
+try{data=await response.json()}catch(e){
+throw new Error("Invalid voice server response.");
+}
 if(!response.ok)throw new Error(data.error||"Voice server error.");
 if(!data.token)throw new Error("Temporary voice token missing.");
+
 const sdp=await fetch("https://api.openai.com/v1/realtime/calls",{
 method:"POST",
-headers:{"Authorization":"Bearer "+data.token,"Content-Type":"application/sdp"},
+headers:{
+"Authorization":"Bearer "+data.token,
+"Content-Type":"application/sdp"
+},
 body:peer.localDescription.sdp
 });
-if(!sdp.ok)throw new Error("Realtime connection failed: "+(await sdp.text()).slice(0,200));
-await peer.setRemoteDescription({type:"answer",sdp:await sdp.text()});
+if(!sdp.ok){
+throw new Error("Realtime connection failed: "+(await sdp.text()).slice(0,200));
+}
+await peer.setRemoteDescription({
+type:"answer",sdp:await sdp.text()
+});
 voiceStatus("Connecting to your AI companion...");
 }catch(e){
 voiceStatus("Error: "+e.message);
 await stopVoice();
-}finally{voiceStarting=false}
+}finally{
+voiceStarting=false;
 }
+}
+
 async function stopVoice(){
 if(dataChannel){dataChannel.close();dataChannel=null}
 if(peer){peer.close();peer=null}
-if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+if(localStream){
+localStream.getTracks().forEach(t=>t.stop());
+localStream=null;
+}
 $("remoteAudio").srcObject=null;
 $("voiceOrb").classList.remove("active");
 $("stopVoice").disabled=true;
@@ -527,6 +786,7 @@ $("startVoice").disabled=false;
 $("voiceMode").textContent="READY TO TALK";
 voiceStatus("Voice session ended.");
 }
+
 $("startVoice").onclick=startVoice;
 $("stopVoice").onclick=stopVoice;
 </script>
